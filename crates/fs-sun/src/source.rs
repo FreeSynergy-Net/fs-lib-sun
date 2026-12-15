@@ -1,3 +1,4 @@
+//! Pattern: Adapter – the seam of the crate: the trait behind which the sun crate can be swapped.
 //! The interface of "where the sun is".
 
 use fs_kernel_types::coded::Coded;
