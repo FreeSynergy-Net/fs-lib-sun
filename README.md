@@ -1,10 +1,17 @@
 # fs-lib-sun
 
-A library for sunrise, sunset, dawn and nightfall at a point and a day, and for prayer-time calculations whose methods are data. It wraps existing crates behind one small interface and needs only a geographic point.
+A small library: sunrise, sunset, solar noon, dawn and dusk at a point and a day. It wraps the NREL Solar Position Algorithm (crate `solar-positioning`) behind one small interface and needs only a geographic point. Polar day and polar night are answers (`Always`, `Never`), not errors. It answers in UTC, does no time-zone arithmetic, and knows no holidays and no prayer-time methods yet. Not released yet.
+
+## For developers
+
+- Crate `fs-sun`. The place is `fs_types::GeoPoint`, instants are `fs_types::Utc` to the whole second, angles are `fs_types::Measure` in UCUM `deg`. No float in a public signature.
+- `SunSource` is the trait; `SolarPositioning` is its one implementation. A horizon is a named angle; the four well-known ones are one data table.
+- Tests compare with published values of the US Naval Observatory (four places, two of them near the date line, one polar in both seasons).
+- Licence: MIT OR Apache-2.0.
 
 ## Status
 
-Nothing is built yet. This repo holds the idea and its open items (see CHECKLIST.md).
+Skeleton with the first working slice (see CHECKLIST.md for what is open).
 
 ## Part of FreeSynergy
 
