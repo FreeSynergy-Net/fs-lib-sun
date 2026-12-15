@@ -3,8 +3,8 @@
 //! Pattern: Value object – a name and an angle in degrees (`Measure`, UCUM `deg`); the four well-known horizons are
 //! DATA in one table ([`WELL_KNOWN`]), never a branch in code.
 
-use fs_types::coded::Coded;
-use fs_types::{Decimal, Measure, UnitRef};
+use fs_kernel_types::coded::Coded;
+use fs_kernel_types::{Decimal, Measure, UnitRef};
 
 use crate::SunCode;
 

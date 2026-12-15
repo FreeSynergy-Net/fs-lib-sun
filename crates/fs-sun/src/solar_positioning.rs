@@ -12,8 +12,8 @@
 //! the horizon steeply and more towards the poles, where it crosses shallowly. Standard refraction is assumed; real
 //! air differs by minutes at the horizon, so no one should read these times closer than a minute.
 
-use fs_types::coded::Coded;
-use fs_types::{Decimal, Utc};
+use fs_kernel_types::coded::Coded;
+use fs_kernel_types::{Decimal, Utc};
 use solar_positioning::events::Events;
 use solar_positioning::{Error, Horizon as Elevation, Location, SolarEvents, delta_t};
 

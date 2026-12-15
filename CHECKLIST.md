@@ -11,8 +11,10 @@ These are the open items for this repo.
 - [ ] LU-1 review: an Opus trait review of `SunSource`, `SunEvent` (`At | Never | Always`) and `Horizon` before the first tag.
 - [ ] Conformance kit for `SunSource` (feature `conformance`, rules: sunrise before sunset, noon between them, polar answers, whole seconds) run by every implementor; today the tests in `crates/fs-sun/tests` only run `SolarPositioning`.
 - [ ] `deny.toml` (licence check) for the new dependency tree.
-- [ ] Remove the dev-only `[patch]` block in `Cargo.toml` before any release and take the registry versions of `fs-types`.
 - [ ] More published checks (NOAA values) and a high-latitude day where only one of rise and set happens in the window.
+- [ ] N1: `SunSource` moves to an interface crate once weather or a second source uses it (then `fs-sun` keeps only the adapter).
+- [x] K1: `SunWindow::between(start, end)` with the length bound as data (`WindowBounds`, default 20..=26 h, coded refusal `WindowLength`); 23 h and 25 h day rows and a refused-length row (2026-12-15).
+- [x] K2: dependency on the registry (`fs-kernel-types` 0.1.13), dev `[patch]` removed (2026-12-15).
 - [ ] LU-2 (OB-6): prayer methods (MWL, ISNA, Umm al-Qura, ...) as data over `salah`, high-latitude rule as data. Not in the first slice.
 
 Prepared with the help of an AI assistant (Claude).

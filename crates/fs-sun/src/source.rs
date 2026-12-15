@@ -1,6 +1,6 @@
 //! The interface of "where the sun is".
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::{SunCode, SunQuery, SunTimes};
 

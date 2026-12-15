@@ -1,8 +1,8 @@
 //! The small value objects: horizons, names, windows.
 
+use fs_kernel_types::coded::ErrorCode;
+use fs_kernel_types::{BasicValue, Date, Decimal, Measure, UnitRef};
 use fs_sun::{Horizon, HorizonName, SunCode, SunWindow, WELL_KNOWN};
-use fs_types::coded::ErrorCode;
-use fs_types::{BasicValue, Date, Decimal, Measure, UnitRef};
 
 fn deg(text: &str) -> Measure {
     Measure::new(Decimal::parse(text).unwrap(), UnitRef::ucum("deg").unwrap())
@@ -65,6 +65,10 @@ fn a_utc_day_is_24_hours_from_midnight() {
         Some("2026-03-20T00:00:00.000Z")
     );
     assert_eq!(window.end().millis() - window.start().millis(), 86_400_000);
+    assert_eq!(
+        window.end(),
+        SunWindow::utc_day(&Date::parse("2026-03-21").unwrap()).start()
+    );
     let before_epoch = SunWindow::utc_day(&Date::parse("1969-12-31").unwrap());
     assert_eq!(before_epoch.start().millis(), -86_400_000);
 }

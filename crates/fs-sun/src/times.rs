@@ -3,7 +3,7 @@
 //! Pattern: Value object – plain data, built by a [`crate::SunSource`]; polar day and night are answers
 //! ([`SunEvent::Always`], [`SunEvent::Never`]), never an error and never a made-up time.
 
-use fs_types::{GeoPoint, Utc};
+use fs_kernel_types::{GeoPoint, Utc};
 
 use crate::{Horizon, HorizonName, SunWindow};
 
@@ -31,12 +31,12 @@ pub struct Twilight {
     pub dusk: SunEvent,
 }
 
-/// What is asked: a point, a 24-hour window, and the horizons for dawn and dusk.
+/// What is asked: a point, a window of one day, and the horizons for dawn and dusk.
 #[derive(Clone, Debug, PartialEq)]
 pub struct SunQuery {
     /// The place. Its height is not used (events are at sea level).
     pub point: GeoPoint,
-    /// The 24 hours.
+    /// The day.
     pub window: SunWindow,
     /// The horizons to give dawn and dusk for; sunrise, sunset and noon are always given.
     pub horizons: Vec<Horizon>,

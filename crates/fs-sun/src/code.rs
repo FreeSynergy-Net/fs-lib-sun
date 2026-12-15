@@ -3,7 +3,7 @@
 //! Pattern: Value object – the catalog of this crate behind the shared `ErrorCode` of `fs-types`; a failure is a
 //! `Coded<SunCode>`, and the program words it under `sun-error-<name>`.
 
-use fs_types::coded::{Coded, ErrorCode};
+use fs_kernel_types::coded::{Coded, ErrorCode};
 
 /// What is wrong.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -13,6 +13,8 @@ pub enum SunCode {
     HorizonName,
     /// A horizon angle that is not degrees (UCUM `deg`) or not between -90 and 90.
     HorizonAngle,
+    /// A window whose length is outside the allowed bounds (a day is about 24 hours; 23 and 25 are allowed).
+    WindowLength,
     /// A day outside the years the astronomy model covers.
     OutsideModel,
     /// The calculation itself failed (the crate behind the adapter refused or could not resolve it).
@@ -25,6 +27,7 @@ impl ErrorCode for SunCode {
     const ALL: &'static [Self] = &[
         Self::HorizonName,
         Self::HorizonAngle,
+        Self::WindowLength,
         Self::OutsideModel,
         Self::Calculation,
     ];
@@ -33,6 +36,7 @@ impl ErrorCode for SunCode {
         match self {
             Self::HorizonName => "horizon-name",
             Self::HorizonAngle => "horizon-angle",
+            Self::WindowLength => "window-length",
             Self::OutsideModel => "outside-model",
             Self::Calculation => "calculation",
         }
