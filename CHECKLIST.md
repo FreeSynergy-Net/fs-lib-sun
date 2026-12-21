@@ -18,3 +18,10 @@ These are the open items for this repo.
 - [ ] LU-2 (OB-6): prayer methods (MWL, ISNA, Umm al-Qura, ...) as data over `salah`, high-latitude rule as data. Not in the first slice.
 
 Prepared with the help of an AI assistant (Claude).
+- [ ] 21.12. Conformance kit for SunSource run by every implementor · Today the tests only run SolarPositioning
+- [ ] 21.12. Minimum Rust version rise · The project minimum rises from 1.89 to 1.95 in one step; each lib declares its floor; a dependency forcing more is recorded in the checklist with the reason (decision needed)
+- [ ] 21.12. Move SunSource to an interface crate when a second user exists · Needed once weather or a second source uses it
+- [ ] 21.12. OB-6: sun-times adapter for prayer-time methods · Candidate crate salah; prayer-time calculation methods as named data, never code; conformance kit run
+- [ ] 21.12. Sun and rest time library · Sun library and RestTime plus fast windows; the salah crate is wrapped behind our library; methods as data; starts after rename round R-2
+- [ ] 21.12. Sun library · Answers UTC instants only, time zones stay elsewhere; a day is asked with place and local date and zone; polar day and night answered as at, never or always; accuracy tests against published tables at 3 to 4 places
+- [ ] 21.12. Time-zone arithmetic and prayer-time methods are missing · Answers are UTC to the second; no time-zone arithmetic, no holidays, no prayer-time methods yet
