@@ -1,5 +1,7 @@
 # fs-lib-sun
 
+**Moved to [fs-module-observance](https://github.com/FreeSynergy-Net/fs-module-observance)** (crate `fs-module-observance-sun`, 25.12.2026). This repository is outdated and is not developed further.
+
 A small library: sunrise, sunset, solar noon, dawn and dusk at a point and a day. It wraps the NREL Solar Position Algorithm (crate `solar-positioning`) behind one small interface and needs only a geographic point. Polar day and polar night are answers (`Always`, `Never`), not errors. It answers in UTC, does no time-zone arithmetic, and knows no holidays and no prayer-time methods yet. Not released yet.
 
 ## For developers
